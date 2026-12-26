@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VISION — Movie Show Ticket Booking &amp; Live 3D Seat View</title>
+    <meta
+      name="description"
+      content="VISION Movie Show Ticket Booking: preview the exact view of the screen from any chair with smooth 3D camera fly-in animations and book tickets in ₹."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         SCREEN 1: LOGIN INTERFACE
+         ================================================================ -->
+    <section class="login-view" id="loginView" aria-label="Sign in to VISION">
+      <div class="login-orb orb-a" aria-hidden="true"></div>
+      <div class="login-orb orb-b" aria-hidden="true"></div>
+
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="brand-mark login-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path
+                d="M2.5 14C5.5 8.5 9.8 6 14 6s8.5 2.5 11.5 8c-3 5.5-7.3 8-11.5 8s-8.5-2.5-11.5-8Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <circle cx="14" cy="14" r="3.4" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="14" cy="14" r="1.3" fill="currentColor" />
+            </svg>
+          </span>
+          <div class="login-brand-text">
+            <strong>VISION</strong>
+            <small>MOVIE SHOW TICKET BOOKING</small>
+          </div>
+        </div>
+
+        <div class="login-heading">
+          <h1 id="loginTitle">Welcome back</h1>
+          <p id="loginSubtitle">Sign in to browse shows and preview the live 3D screen view from any seat.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-auth-mode="signin">Sign In</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="signup">Create Account</button>
+        </div>
+
+        <form class="login-form" id="loginForm" novalidate>
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="loginName" placeholder="Aarav Sharma" autocomplete="name" maxlength="48" />
+          </label>
+
+          <label class="field">
+            <span>Email or Mobile Number</span>
+            <input type="text" id="loginEmail" placeholder="aarav@example.in" autocomplete="email" maxlength="64" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" minlength="4" required />
+              <button type="button" class="pw-toggle" id="togglePasswordBtn" aria-label="Show or hide password">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M2.2 10c2-3.5 4.8-5.2 7.8-5.2s5.8 1.7 7.8 5.2c-2 3.5-4.8 5.2-7.8 5.2S4.2 13.5 2.2 10Z" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <p class="login-error" id="loginError" role="alert" hidden></p>
+
+          <button type="submit" class="cta-btn login-submit" id="loginSubmitBtn">
+            <span id="loginSubmitLabel">Sign In to VISION</span>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 9h11m-4-4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="login-divider"><span>or</span></div>
+
+        <button type="button" class="guest-btn" id="guestLoginBtn">
+          Continue as Guest
+        </button>
+
+        <p class="login-footnote">
+          Tickets priced in <strong>₹ INR</strong> · Live 3D seat-to-screen preview included
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: MOVIES SECTION / NOW SHOWING GALLERY
+         ================================================================ -->
+    <section class="movies-view" id="moviesView" hidden aria-label="Now Showing Movies">
+      <header class="movies-topbar">
+        <div class="movies-topbar-inner">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M2.5 14C5.5 8.5 9.8 6 14 6s8.5 2.5 11.5 8c-3 5.5-7.3 8-11.5 8s-8.5-2.5-11.5-8Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="14" cy="14" r="3.4" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="14" cy="14" r="1.3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <strong>VISION</strong>
+              <small>MOVIE SHOW TICKET BOOKING</small>
+            </span>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="user-pill" id="moviesUserPill">
+              <span class="user-avatar" id="moviesUserAvatar">A</span>
+              <span class="user-name" id="moviesUserName">Aarav</span>
+            </div>
+            <button type="button" class="icon-pill" id="moviesPassesBtn" aria-label="View booked tickets">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h12a1.5 1.5 0 0 1 1.5 1.5V8a1.5 1.5 0 0 0 0 4v1.5A1.5 1.5 0 0 1 16 15H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 0 0-4V6.5Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12.5 5v10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/>
+              </svg>
+              <span>My Passes</span>
+              <span class="count-badge passes-count-badge" hidden>0</span>
+            </button>
+            <button type="button" class="icon-pill subtle" id="moviesLogoutBtn" aria-label="Sign out">
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="movies-container">
+        <!-- Featured Hero Movie Banner -->
+        <div class="movies-hero" id="moviesHero">
+          <canvas id="heroBackdropCanvas" class="hero-backdrop-canvas" width="900" height="360" aria-hidden="true"></canvas>
+          <div class="hero-gradient" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">FEATURED IN CINEMAS</span>
+            <h1 class="hero-title" id="heroTitle">SOLARIS NINE</h1>
+            <p class="hero-tagline" id="heroTagline">Beyond the ring lies silence.</p>
+            <div class="hero-meta-row">
+              <span class="format-badge" id="heroFormat">IMAX LASER</span>
+              <span id="heroMeta">Sci-Fi Epic · 2h 28m · PG-13</span>
+              <span class="hero-price">From ₹250</span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="cta-btn" id="heroBookBtn">
+                <span>Book Seats &amp; Preview 3D View</span>
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.5 9h11m-4-4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <canvas id="heroPosterCanvas" class="hero-poster" width="220" height="310" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- Section Header & Format Filters -->
+        <div class="movies-section-head">
+          <div>
+            <h2>Now Showing</h2>
+            <p>Click any movie to launch the live 3D seat-to-screen preview and select chairs.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter movies by format">
+            <button type="button" class="choice-pill active" data-format-filter="all">All Shows</button>
+            <button type="button" class="choice-pill" data-format-filter="IMAX">IMAX</button>
+            <button type="button" class="choice-pill" data-format-filter="DOLBY">Dolby Atmos</button>
+          </div>
+        </div>
+
+        <!-- Responsive Movie Cards Grid -->
+        <div class="movies-grid" id="moviesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: LIVE 3D SEAT VIEW & INTERACTIVE SEAT MAP
+         ================================================================ -->
+    <div class="booking-view" id="bookingView" hidden>
+    <!-- Top Navigation & Movie Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left-group">
+          <button type="button" class="back-movies-btn" id="backToMoviesBtn" aria-label="Back to movies">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M14.5 9h-11m4-4l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Movies</span>
+          </button>
+
+          <a href="#" class="brand" id="brandHome" aria-label="VISION Movie Show Ticket Booking Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M2.5 14C5.5 8.5 9.8 6 14 6s8.5 2.5 11.5 8c-3 5.5-7.3 8-11.5 8s-8.5-2.5-11.5-8Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="14" cy="14" r="3.4" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="14" cy="14" r="1.3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <strong>VISION</strong>
+              <small>MOVIE SHOW TICKET BOOKING</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="movie-strip" id="movieStrip" aria-label="Select movie"></nav>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="icon-pill"
+            id="myTicketsBtn"
+            aria-label="View booked tickets"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 6.5A1.5 1.5 0 0 1 4 5h12a1.5 1.5 0 0 1 1.5 1.5V8a1.5 1.5 0 0 0 0 4v1.5A1.5 1.5 0 0 1 16 15H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 0 0-4V6.5Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M12.5 5v10"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-dasharray="2 2"
+              />
+            </svg>
+            <span>My Passes</span>
+            <span class="count-badge passes-count-badge" id="passesCount" hidden>0</span>
+          </button>
+          <button type="button" class="icon-pill subtle" id="bookingLogoutBtn" title="Sign out">
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Showtime & Hall Selector Ribbon -->
+      <div class="showtime-ribbon">
+        <div class="showtime-inner">
+          <div class="active-movie-meta">
+            <span class="format-badge" id="activeMovieFormat">IMAX LASER</span>
+            <span class="meta-dot">•</span>
+            <span id="activeMovieMeta">Sci-Fi • 2h 28m • PG-13</span>
+            <span class="meta-dot">•</span>
+            <span class="hall-label" id="activeHallLabel">Hall 01 · Grand IMAX Dome</span>
+          </div>
+
+          <div class="showtime-controls">
+            <div class="pill-group" id="dateGroup" role="group" aria-label="Select date"></div>
+            <span class="ribbon-divider" aria-hidden="true"></span>
+            <div class="pill-group" id="timeGroup" role="group" aria-label="Select showtime"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Mobile View Switcher -->
+      <div class="mobile-tabs" role="tablist" aria-label="View mode">
+        <button
+          type="button"
+          class="mobile-tab active"
+          role="tab"
+          aria-selected="true"
+          data-mobile-view="view3d"
+        >
+          Live Seat View
+        </button>
+        <button
+          type="button"
+          class="mobile-tab"
+          role="tab"
+          aria-selected="false"
+          data-mobile-view="seatmap"
+        >
+          Seat Map
+        </button>
+      </div>
+
+      <!-- LEFT / HERO: Live 3D Seat-to-Screen View -->
+      <section class="stage-panel" id="stagePanel" aria-label="3D view from seat">
+        <div class="viewport-shell" id="viewportShell">
+          <canvas id="theaterCanvas" aria-label="Interactive 3D view from selected theater seat"></canvas>
+
+          <!-- Subtle vignette & HUD overlays -->
+          <div class="viewport-vignette" aria-hidden="true"></div>
+
+          <!-- Top-left seat badge -->
+          <div class="hud-top-left">
+            <div class="seat-live-pill" id="seatLivePill">
+              <span class="live-dot" id="liveDot"></span>
+              <span class="seat-pill-id" id="hudSeatId">Row H · Seat 8</span>
+              <span class="seat-pill-tier" id="hudSeatTier">Prime</span>
+            </div>
+            <div class="camera-hint" id="cameraHint">
+              Drag to look around · Double-click to center · Arrow keys to walk seats
+            </div>
+          </div>
+
+          <!-- Top-right quick camera & room controls -->
+          <div class="hud-top-right">
+            <button
+              type="button"
+              class="hud-btn"
+              id="replayFlyInBtn"
+              title="Replay sweeping balcony fly-in animation"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 10a6.5 6.5 0 1 1 1.9 4.6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M3.5 14.5v-4h4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Fly-In</span>
+            </button>
+
+            <button
+              type="button"
+              class="hud-btn"
+              id="overviewBtn"
+              title="Switch to elevated auditorium overview"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect
+                  x="2.5"
+                  y="4.5"
+                  width="15"
+                  height="11"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M6.5 9.5c2-1.2 5-1.2 7 0"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="10" cy="12.5" r="1.2" fill="currentColor" />
+              </svg>
+              <span>Overview</span>
+            </button>
+
+            <button
+              type="button"
+              class="hud-btn"
+              id="expandViewBtn"
+              title="Expand 3D theater view"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M7 3.5H3.5V7M13 3.5h3.5V7M7 16.5H3.5V13M13 16.5h3.5V13"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="hide-sm">Expand</span>
+            </button>
+          </div>
+
+          <!-- Walk Seat Controls (subtle left/right/up/down arrows on hover) -->
+          <div class="walk-pad" aria-label="Step to adjacent seat">
+            <button type="button" class="walk-btn" data-step="up" title="Row behind (↑)" aria-label="Move one row back">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="walk-row">
+              <button type="button" class="walk-btn" data-step="left" title="Seat left (←)" aria-label="Move one seat left">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="walk-btn" data-step="right" title="Seat right (→)" aria-label="Move one seat right">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <button type="button" class="walk-btn" data-step="down" title="Row closer (↓)" aria-label="Move one row closer">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <!-- Bottom control bar inside viewport -->
+          <div class="hud-bottom">
+            <div class="hud-controls-group">
+              <div class="segmented" role="group" aria-label="Auditorium lighting">
+                <button type="button" class="seg-btn active" data-lights="movie">Movie</button>
+                <button type="button" class="seg-btn" data-lights="preshow">Pre-Show</button>
+                <button type="button" class="seg-btn" data-lights="house">Lights On</button>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Screen aspect ratio">
+                <button type="button" class="seg-btn active" data-aspect="imax">IMAX 1.43</button>
+                <button type="button" class="seg-btn" data-aspect="scope">Scope 2.39</button>
+              </div>
+
+              <button
+                type="button"
+                class="hud-toggle"
+                id="atmosOverlayBtn"
+                aria-pressed="false"
+                title="Show Dolby Atmos spatial audio zones"
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 10c2-3 4-3 6 0s4 3 6 0M6 6.5c2.2-1.8 5.8-1.8 8 0M6 13.5c2.2 1.8 5.8 1.8 8 0"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span>Atmos</span>
+              </button>
+
+              <button
+                type="button"
+                class="hud-toggle"
+                id="playPauseBtn"
+                aria-pressed="true"
+                title="Pause or resume screen preview"
+              >
+                <svg viewBox="0 0 20 20" fill="none" id="playPauseIcon" aria-hidden="true">
+                  <path d="M7.2 5.5v9M12.8 5.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span id="playPauseLabel">Live</span>
+              </button>
+            </div>
+
+            <div class="hud-bottom-actions">
+              <button
+                type="button"
+                class="hud-pin-btn"
+                id="pinCompareBtn"
+                title="Pin this seat to compare with another"
+              >
+                <span>Compare</span>
+              </button>
+              <button
+                type="button"
+                class="hud-select-btn"
+                id="togglePreviewSeatBtn"
+              >
+                Select Seat H8 · ₹380
+              </button>
+            </div>
+          </div>
+
+          <!-- Sightline Preview Banner when hovering -->
+          <div class="preview-toast" id="previewToast" hidden>
+            Previewing <strong id="previewToastSeat">F8</strong> — click on map to select
+          </div>
+        </div>
+
+        <!-- Telemetry Strip: Live Physical Sightline Metrics -->
+        <div class="telemetry-strip" aria-label="Seat sightline metrics">
+          <div class="metric-card score-card">
+            <div class="score-ring-wrap">
+              <svg viewBox="0 0 44 44" class="score-ring">
+                <circle cx="22" cy="22" r="18" class="ring-track" />
+                <circle cx="22" cy="22" r="18" class="ring-progress" id="scoreRingProgress" />
+              </svg>
+              <span class="score-num" id="metricScore">98</span>
+            </div>
+            <div class="metric-text">
+              <span class="metric-label">Sightline Score</span>
+              <strong class="metric-value verdict" id="metricVerdict">Director's Sweet Spot</strong>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Screen Fill (FOV)</span>
+            <strong class="metric-value" id="metricFov">42°</strong>
+            <span class="metric-sub" id="metricFovSub">THX Optimal (36–46°)</span>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Neck Tilt</span>
+            <strong class="metric-value" id="metricTilt">+5°</strong>
+            <span class="metric-sub" id="metricTiltSub">Zero strain</span>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Off-Axis Angle</span>
+            <strong class="metric-value" id="metricSkew">2°</strong>
+            <span class="metric-sub" id="metricSkewSub">Dead center</span>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Screen Distance</span>
+            <strong class="metric-value" id="metricDistance">14.2m</strong>
+            <span class="metric-sub" id="metricAudioZone">Atmos Core</span>
+          </div>
+        </div>
+
+        <!-- Seat Compare Drawer (appears when user pins a seat) -->
+        <div class="compare-bar" id="compareBar" hidden>
+          <div class="compare-slot" id="compareSlotA">
+            <span class="compare-tag">Seat A</span>
+            <strong id="compareASeat">F8</strong>
+            <span class="compare-stats" id="compareAStats">98 pts · 42° FOV · +5° tilt</span>
+            <button type="button" class="compare-jump" id="jumpCompareABtn">View</button>
+          </div>
+          <div class="compare-vs">VS</div>
+          <div class="compare-slot" id="compareSlotB">
+            <span class="compare-tag alt">Current</span>
+            <strong id="compareBSeat">C3</strong>
+            <span class="compare-stats" id="compareBStats">64 pts · 63° FOV · +21° tilt</span>
+            <span class="compare-delta" id="compareDelta">+34 pts</span>
+          </div>
+          <button type="button" class="compare-close" id="clearCompareBtn" aria-label="Close comparison">×</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Interactive Curved Seat Map & Booking Dock -->
+      <aside class="map-panel" id="mapPanel" aria-label="Seat selection map">
+        <div class="map-header">
+          <div>
+            <h1 class="map-title">Choose Your Seats</h1>
+            <p class="map-subtitle">Hover any chair to glide the camera into its view</p>
+          </div>
+
+          <div class="party-picker" aria-label="Party size for best seat finder">
+            <label for="partySize" class="sr-only">Number of seats</label>
+            <select id="partySize" class="party-select" title="Party size">
+              <option value="1">1 seat</option>
+              <option value="2" selected>2 seats</option>
+              <option value="3">3 seats</option>
+              <option value="4">4 seats</option>
+            </select>
+            <button type="button" class="magic-btn" id="findBestBtn">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M9 1.8l1.6 4.1 4.1 1.6-4.1 1.6L9 13.2 7.4 9.1 3.3 7.5l4.1-1.6L9 1.8Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14.2 12.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Best View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Map Options -->
+        <div class="map-toolbar">
+          <label class="toggle-chip">
+            <input type="checkbox" id="hoverPreviewToggle" checked />
+            <span>Hover 3D Preview</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="heatmapToggle" />
+            <span>Sightline Heatmap</span>
+          </label>
+        </div>
+
+        <!-- Curved Screen Indicator -->
+        <div class="map-screen-wrap" aria-hidden="true">
+          <div class="map-screen-glow" id="mapScreenGlow"></div>
+          <div class="map-screen-arc"></div>
+          <span class="map-screen-label" id="mapScreenLabel">CURVED IMAX LASER SCREEN · 22m WIDE</span>
+        </div>
+
+        <!-- Seat Grid (populated by JS) -->
+        <div class="seat-map-scroll">
+          <div class="seat-map" id="seatMap" role="grid" aria-label="Auditorium seats"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="seat-legend" id="seatLegend">
+          <span class="legend-item"><i class="swatch standard"></i>Standard ₹250</span>
+          <span class="legend-item"><i class="swatch prime"></i>Prime ₹380</span>
+          <span class="legend-item"><i class="swatch vip"></i>VIP Lounger ₹550</span>
+          <span class="legend-item"><i class="swatch selected"></i>Selected</span>
+          <span class="legend-item"><i class="swatch occupied"></i>Taken</span>
+          <span class="legend-item"><i class="swatch best"></i>Sweet Spot</span>
+        </div>
+
+        <!-- Heatmap Scale Legend (shown when heatmap enabled) -->
+        <div class="heatmap-legend" id="heatmapLegend" hidden>
+          <span>Angled / Close</span>
+          <div class="heatmap-bar"></div>
+          <span>Sweet Spot (95+)</span>
+        </div>
+
+        <!-- Sticky Booking Dock -->
+        <div class="booking-dock" id="bookingDock">
+          <div class="dock-seats">
+            <div class="dock-chips" id="selectedSeatsChips">
+              <span class="dock-empty">Click chairs on the map or in 3D view</span>
+            </div>
+            <div class="dock-meta" id="dockMeta"></div>
+          </div>
+
+          <div class="dock-action-row">
+            <div class="dock-price-wrap">
+              <span class="dock-price-label">Subtotal</span>
+              <strong class="dock-price" id="dockTotal">₹0</strong>
+            </div>
+            <button type="button" class="cta-btn" id="checkoutBtn" disabled>
+              <span>Continue to Checkout</span>
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 9h11m-4-4l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+    </div>
+
+    <!-- Checkout & Snacks Modal -->
+    <div class="modal-backdrop" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">COMPLETE YOUR EXPERIENCE</span>
+            <h2 id="checkoutTitle">Order Summary</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Close checkout">×</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="summary-film-card">
+            <canvas id="checkoutPosterCanvas" width="84" height="120" class="summary-poster"></canvas>
+            <div class="summary-film-info">
+              <strong id="coMovieTitle">SOLARIS NINE</strong>
+              <span id="coMovieShow">Today · 7:30 PM · IMAX Laser</span>
+              <span id="coMovieHall">Hall 01 · Grand IMAX Dome</span>
+              <div class="summary-seat-tags" id="coSeatTags"></div>
+            </div>
+          </div>
+
+          <div class="snacks-section">
+            <div class="section-head">
+              <h3>Add Cinema Concessions</h3>
+              <span class="optional-tag">Optional</span>
+            </div>
+            <div class="snacks-grid" id="snacksGrid"></div>
+          </div>
+
+          <div class="guest-row">
+            <label class="field">
+              <span>Ticket Holder Name</span>
+              <input type="text" id="guestNameInput" placeholder="Aarav Sharma" maxlength="48" />
+            </label>
+            <label class="field">
+              <span>Email for Digital Pass</span>
+              <input type="email" id="guestEmailInput" placeholder="aarav@example.in" maxlength="64" />
+            </label>
+          </div>
+
+          <div class="price-breakdown" id="priceBreakdown"></div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-total">
+            <span>Total Due</span>
+            <strong id="coGrandTotal">₹0</strong>
+          </div>
+          <button type="button" class="cta-btn" id="confirmBookingBtn">
+            <span>Confirm Booking</span>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 9.5l3.5 3.5 7.5-8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Digital Ticket Pass Modal -->
+    <div class="modal-backdrop" id="ticketModal" hidden role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+      <div class="modal-card ticket-modal-card">
+        <div class="modal-header compact">
+          <div>
+            <span class="modal-eyebrow success">RESERVATION CONFIRMED</span>
+            <h2 id="ticketModalTitle">Your VISION Movie Pass</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeTicketBtn" aria-label="Close ticket pass">×</button>
+        </div>
+
+        <div class="ticket-stage">
+          <article class="cinema-pass" id="cinemaPass">
+            <div class="pass-foil" aria-hidden="true"></div>
+            <div class="pass-top" id="passTop">
+              <div class="pass-brand-row">
+                <span class="pass-brand" id="passBrand">VISION · IMAX LASER</span>
+                <span class="pass-ref" id="passRef">#VS-8492</span>
+              </div>
+              <h3 class="pass-movie" id="passMovie">SOLARIS NINE</h3>
+              <p class="pass-format" id="passFormat">IMAX Laser · Hall 01 · Grand Dome</p>
+
+              <div class="pass-grid">
+                <div>
+                  <span>DATE</span>
+                  <strong id="passDate">Today</strong>
+                </div>
+                <div>
+                  <span>TIME</span>
+                  <strong id="passTime">7:30 PM</strong>
+                </div>
+                <div>
+                  <span>SEATS</span>
+                  <strong id="passSeats">F7, F8</strong>
+                </div>
+                <div>
+                  <span>BEST VIEW</span>
+                  <strong id="passScore">98%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="pass-perforation" aria-hidden="true">
+              <span class="notch left"></span>
+              <span class="dashed-line"></span>
+              <span class="notch right"></span>
+            </div>
+
+            <div class="pass-bottom">
+              <div class="pass-bottom-left">
+                <span class="pass-label">GUEST</span>
+                <strong id="passGuest">Cinema Guest</strong>
+                <span class="pass-label mt">CONCESSIONS</span>
+                <strong id="passSnacks">None</strong>
+                <span class="pass-label mt">PAID</span>
+                <strong id="passTotal">₹789</strong>
+              </div>
+              <div class="pass-qr-wrap">
+                <canvas id="passQrCanvas" width="108" height="108" aria-label="Ticket QR code"></canvas>
+                <span>Scan at Hall Gate</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="modal-footer between">
+          <button type="button" class="secondary-btn" id="downloadPassBtn">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M9 2.5v8.5m0 0l-3-3m3 3l3-3M3.5 13v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V13"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Download Pass (PNG)</span>
+          </button>
+          <button type="button" class="cta-btn" id="doneTicketBtn">
+            <span>View Seat in 3D</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Passes Drawer -->
+    <div class="modal-backdrop" id="passesListModal" hidden role="dialog" aria-modal="true" aria-labelledby="passesListTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">SAVED ON THIS DEVICE</span>
+            <h2 id="passesListTitle">My VISION Passes</h2>
+          </div>
+          <button type="button" class="modal-close" id="closePassesListBtn" aria-label="Close my passes">×</button>
+        </div>
+        <div class="modal-body" id="passesListBody"></div>
+      </div>
+    </div>
+
+    <!-- Confetti burst layer for booking confirmation -->
+    <canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="src/data.js"></script>
+    <script src="src/posters.js"></script>
+    <script src="src/theater3d.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
