@@ -4,6 +4,8 @@ A cinema ticket booking web app that lets you **preview the screen view from you
 
 ## Demo
 
+https://github.com/user-attachments/assets/videos/demo.mp4
+
 
 
 
