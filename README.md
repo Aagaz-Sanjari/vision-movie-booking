@@ -2,6 +2,11 @@
 
 A cinema ticket booking web app that lets you **preview the screen view from your seat in real-time 3D** before you book. Built with HTML5, CSS3, Canvas and vanilla JavaScript, with no build step or external dependencies.
 
+## Demo
+
+[▶ Watch the demo video](assets/videos/demo.mp4)
+
+
 ## Screenshots
 
 | Login | Movies Gallery |
